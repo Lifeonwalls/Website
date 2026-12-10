@@ -18,6 +18,7 @@ UP = SITE + "/wp-content/uploads"
 PARTNERS_URL = SITE + "/partners/"
 EVERGREEN_URL = SITE + "/partners/evergreen-exterior-services/"
 ILO_URL = SITE + "/partners/ilo-bloom/"
+TRADE_URL = SITE + "/partners/become-a-trade-partner/"
 
 # ---------------------------------------------------------------- shared chrome
 top = (SRC / "top.html").read_text()
@@ -226,6 +227,14 @@ EV = {
     "trees": (f"{UP}/2026/11/evergreen-nursery-specimen-trees-shrubs.jpg",
               "Multi-stem specimen tree with hydrangeas and clipped shrubs in pots at Evergreen nursery", 1500, 2000),
 }
+FS = {
+    "stand": (f"{UP}/2026/12/life-on-walls-stand-futurescape-2026.jpg",
+              "Life on Walls stand at FutureScape 2026 with a planted living wall between red panels, a Bespoke Living Wall Solutions banner and Life on Walls louvre cladding", 1600, 1200),
+    "wall": (f"{UP}/2026/12/life-on-walls-living-wall-futurescape-2026.jpg",
+             "Living wall by Life on Walls at FutureScape 2026, with columns of mixed foliage planting between red panels and hidden water controls", 1200, 1600),
+}
+EV["armando"] = (f"{UP}/2026/12/armando-raish-thea-pitcher-evergreen.jpg",
+                 "Armando Raish of Life on Walls talking with Thea Pitcher beside a living wall at Evergreen Exterior Services", 941, 1470)
 ILO = {
     "hero": (f"{UP}/2026/04/Indoor-living-wall-smeg.jpg",
              "Indoor living wall designed and installed by Life on Walls", 1600, 1200),
@@ -275,7 +284,8 @@ def visit(num, label, heading, name, address_lines, text, buttons, map_q, bg="#E
 
 def related(current):
     other = {"evergreen": ("Ilo Bloom", ILO_URL, "Plant wholesaler · New Covent Garden Flower Market, London"),
-             "ilo": ("Evergreen Exterior Services", EVERGREEN_URL, "Wholesale plant nursery · Banstead, Surrey")}[current]
+             "ilo": ("Evergreen Exterior Services", EVERGREEN_URL, "Wholesale plant nursery · Banstead, Surrey"),
+             "trade": ("Meet our partners", PARTNERS_URL, "Evergreen Exterior Services and Ilo Bloom")}[current]
     return f"""<section data-screen-label="More partners" style="border-top:1px solid var(--line)">
 <div style="max-width:1500px;margin:0 auto;padding:clamp(40px,5vw,70px) clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
 <p style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#3F4E0A">Also in our partner network</p>
@@ -294,14 +304,14 @@ hub_faqs = [
      "at New Covent Garden Flower Market in London."),
     ("Why does Life on Walls partner with plant wholesalers?",
      "Plant wholesalers already supply the landscape professionals, garden designers, contractors and retailers who specify greening. "
-     "Partnering with them brings Life on Walls’ modular living wall systems, such as Living Louvres, to those customers alongside "
+     "Partnering with them brings Life on Walls’ bespoke living wall systems, such as Living Louvres, to those customers alongside "
      "the plants they already buy, making vertical greening more accessible."),
     ("Where can I see Life on Walls products through a partner?",
-     "Evergreen Exterior Services is introducing selected Life on Walls products, including Living Louvres, to its trade offering at its "
-     "nursery in Banstead, Surrey. Ilo Bloom works with Life on Walls from New Covent Garden Flower Market in London."),
+     "Life on Walls works with partners across several locations in the UK, helping customers discover our living wall solutions and "
+     "access expert advice. Visit our <a href=\"" + PARTNERS_URL + "\">Partners page</a> to explore our growing network and find out more about each partner."),
     ("Can my business become a Life on Walls partner?",
      "Yes. Life on Walls welcomes conversations with nurseries, plant wholesalers, landscapers and other horticultural businesses. "
-     "<a href=\"" + SITE + "/contact-us/\">Get in touch with the team</a> to discuss a partnership."),
+     "<a href=\"" + TRADE_URL + "\">Apply to become a trade partner</a> and the team will be in touch."),
 ]
 
 
@@ -323,22 +333,22 @@ hub_body = hero(
     hub_crumbs,
     "Partners &amp; suppliers · UK",
     "Living wall partners &amp; suppliers",
-    "Working with leading UK plant wholesalers to bring living walls to more projects.",
+    "Working with leading UK plant wholesalers to bring living walls to more people.",
     "Life on Walls partners with established horticultural businesses so that landscape professionals, garden designers, "
-    "contractors and retailers can discover modular living wall systems, including Living Louvres, alongside the plants they already source.",
+    "contractors and retailers can discover bespoke living wall systems, including Living Louvres, alongside the plants they already source.",
     EV["wide"],
-    [btn("#our-partners", "Meet our partners"), btn(SITE + "/contact-us/", "Become a partner", ghost=True)],
+    [btn("#our-partners", "Meet our partners"), btn(TRADE_URL, "Become a trade partner", ghost=True)],
 ) + f"""
 <section id="our-partners" data-screen-label="Our partners" style="background:#EDF1E3;border-top:1px solid var(--line)">
 <div style="{WRAP}">
 <div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(36px,5vw,70px)">
-<div>{eyebrow("01 — Our partners")}<h2 data-split style="{H2};margin-top:clamp(20px,2.5vw,34px)">Two partners, one aim: more greening in more places.</h2></div>
+<div>{eyebrow("01 — Our partners")}<h2 data-split style="{H2};margin-top:clamp(20px,2.5vw,34px)">Our Partners – One Aim</h2></div>
 <p data-fade style="{BODY};max-width:44ch">Our partners combine horticultural expertise and trade networks with our living wall technology.</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(18px,2.4vw,34px)">
 {partner_card(1, "Evergreen Exterior Services", EVERGREEN_URL, "Banstead, Surrey", "Wholesale plant nursery",
               "An established wholesale plant nursery, founded in 1986, supplying trees, shrubs, climbers, grasses, perennials and specimen plants to trade customers across the UK. Evergreen is introducing selected Life on Walls products, including Living Louvres, to its offering.",
-              EV["hero"])}
+              FS["wall"])}
 {partner_card(2, "Ilo Bloom", ILO_URL, "New Covent Garden Flower Market, London", "Plant wholesaler",
               "A specialist plant wholesaler at New Covent Garden Flower Market, known for its approachable team, fresh plant selections and industry knowledge. Together we help professionals bring planting into indoor and outdoor spaces.",
               ILO["hero"])}
@@ -350,9 +360,9 @@ hub_body = hero(
     [
         "Living walls work best when the right plants, the right system and the right advice come together. Our partners are trusted "
         "sources of plants for the people who design and build gardens, terraces and commercial spaces.",
-        "By working with them, Life on Walls can introduce its modular living wall systems, such as "
+        "By working with them, Life on Walls can introduce its bespoke living wall systems, such as "
         f"<a href=\"{SITE}/living-wall-systems/\">Living Louvres</a>, to more landscape professionals, while our partners offer their "
-        "customers practical, innovative ways to add greenery to vertical surfaces.",
+        "customers practical, innovative ways to create greener spaces.",
     ],
     aside=facts([("Partners", "2 UK plant wholesalers"), ("Regions", "Surrey &amp; London, supplying nationwide"),
                  ("Featured system", "Living Louvres")]),
@@ -360,7 +370,7 @@ hub_body = hero(
     "Interested in partnering with Life on Walls?",
     "We work with nurseries, wholesalers and horticultural businesses that share our passion for long-lasting, well-engineered greening. "
     "Tell us about your business and we will be in touch.",
-    [btn(SITE + "/contact-us/", "Talk to our team"), btn(SITE + "/living-wall-supplier/", "Explore system supply", ghost=True)],
+    [btn(TRADE_URL, "Become a trade partner"), btn(SITE + "/living-wall-supplier/", "Explore system supply", ghost=True)],
 )
 
 hub_graph = [
@@ -385,7 +395,7 @@ ev_faqs = [
      "Through the partnership, Evergreen is introducing selected Life on Walls products to its offering. It brings together Evergreen’s "
      "horticultural knowledge and trade network with Life on Walls’ living wall technology, to make vertical greening more accessible to landscape professionals."),
     ("Which Life on Walls products are available through Evergreen?",
-     "The partnership showcases selected <a href=\"" + SITE + "/living-wall-systems/\">Living Louvres</a> products, a modular planted louvre system "
+     "The partnership showcases selected <a href=\"" + SITE + "/living-wall-systems/\">Living Louvres</a> products, a bespoke planted louvre system "
      "for adding greenery to gardens, terraces, commercial spaces and other projects. Contact Evergreen or Life on Walls for current availability."),
     ("Where is Evergreen Exterior Services located?",
      "Evergreen’s main nursery is at 21 Croydon Lane, Banstead, Surrey SM7 3BW. It also runs a delivery network serving trade customers nationwide."),
@@ -397,7 +407,7 @@ ev_body = hero(
     "Bringing living wall innovation to the landscaping industry.",
     "Life on Walls is pleased to partner with Evergreen Exterior Services, an established wholesale plant nursery based in Banstead, Surrey, "
     "with a strong reputation for horticultural expertise, plant sourcing and trade supply.",
-    EV["hero"],
+    FS["stand"],
     [btn("https://www.evergreenext.co.uk/", "Visit Evergreen’s website", external=True),
      btn("#visit", "Find the nursery", ghost=True)],
 ) + two_col(
@@ -406,7 +416,7 @@ ev_body = hero(
         "With a strong reputation for horticultural expertise, plant sourcing and trade supply, Evergreen supports landscape professionals, "
         "garden designers, contractors and garden centres across the UK.",
         "Through our partnership, Evergreen is introducing selected Life on Walls products to its offering, giving trade customers more "
-        "opportunities to incorporate innovative, modular living wall systems into their projects.",
+        "opportunities to incorporate innovative, bespoke living wall systems into their projects.",
     ],
     aside=facts([("Established", "1986"), ("Location", "Banstead, Surrey"), ("Type", "Wholesale plant nursery"),
                  ("Serves", "Trade customers nationwide")]),
@@ -437,7 +447,7 @@ ev_body = hero(
         f"The partnership will showcase selected <a href=\"{SITE}/living-wall-systems/\">Living Louvres</a> products, helping customers explore "
         "practical solutions for incorporating greenery into gardens, terraces, commercial spaces and other projects.",
     ],
-    aside=f'<div class="prt-gal">{fig(EV["demo"], "g-h", "3/4")}{fig(EV["hero"], "g-h", "3/4")}</div>',
+    aside=f'<div class="prt-gal">{fig(EV["demo"], "g-h", "3/4")}{fig(EV["armando"], "g-h", "3/4")}</div>',
 ) + visit(
     "04", "Visit Evergreen", "Visit the nursery in Banstead.", "Evergreen Exterior Services",
     ["21 Croydon Lane", "Banstead, Surrey", "SM7 3BW"],
@@ -452,7 +462,7 @@ ev_graph = [
     {"@type": "WebPage", "@id": EVERGREEN_URL + "#webpage", "url": EVERGREEN_URL,
      "name": "Evergreen Exterior Services | Life on Walls Partner", "isPartOf": {"@id": SITE + "/#website"},
      "breadcrumb": {"@id": EVERGREEN_URL + "#breadcrumb"}, "about": {"@id": EVERGREEN_URL + "#partner"},
-     "primaryImageOfPage": {"@type": "ImageObject", "url": EV["hero"][0], "caption": EV["hero"][1]}},
+     "primaryImageOfPage": {"@type": "ImageObject", "url": FS["stand"][0], "caption": FS["stand"][1]}},
     {"@type": ["LocalBusiness", "WholesaleStore"], "@id": EVERGREEN_URL + "#partner", "name": "Evergreen Exterior Services",
      "description": "Wholesale plant nursery established in 1986, supplying trees, shrubs, climbers, grasses, perennials and specimen plants to trade customers across the UK.",
      "url": "https://www.evergreenext.co.uk/", "foundingDate": "1986", "image": EV["olive"][0],
@@ -472,7 +482,7 @@ ilo_faqs = [
      "Ilo Bloom is a specialist plant wholesaler based at New Covent Garden Flower Market, London SW8 5EH. It offers a wide range of plants "
      "to the horticultural trade and supports designers, retailers and other horticultural professionals."),
     ("What is the partnership between Life on Walls and Ilo Bloom?",
-     "The partnership brings together Ilo Bloom’s expertise in plants and growing substrates with Life on Walls’ modular living wall technology, "
+     "The partnership brings together Ilo Bloom’s expertise in plants and growing substrates with Life on Walls’ bespoke living wall technology, "
      "to make living wall solutions more accessible to professionals integrating planting into indoor and outdoor spaces."),
     ("Where is Ilo Bloom based?",
      "Ilo Bloom is based at New Covent Garden Flower Market, London SW8 5EH."),
@@ -508,11 +518,11 @@ ilo_body = hero(
     ],
     bg="#EDF1E3",
 ) + two_col(
-    "03", "Our partnership", "Plants, substrates and modular living walls.",
+    "03", "Our partnership", "Plants, substrates and bespoke living walls.",
     [
         "Together, Life on Walls and Ilo Bloom aim to make living wall solutions more accessible to professionals looking to integrate planting "
         "into indoor and outdoor spaces.",
-        f"The collaboration combines Ilo Bloom’s expertise in plants and growing substrates with Life on Walls’ modular "
+        f"The collaboration combines Ilo Bloom’s expertise in plants and growing substrates with Life on Walls’ bespoke "
         f"<a href=\"{SITE}/living-wall-systems/\">living wall technology</a>, supporting practical, creative and sustainable greening solutions.",
     ],
     aside=f'<div class="prt-gal">{fig(ILO["detail"], "g-f", "4/3")}</div>',
@@ -539,9 +549,111 @@ ilo_graph = [
     faq_schema(ILO_URL, ilo_faqs),
 ]
 
+
+# ================================================================ TRADE PARTNER PAGE
+exec((ROOT / "trade_page.py").read_text())
+tp_crumbs = [("Home", SITE + "/"), ("Partners", PARTNERS_URL), ("Become a trade partner", None)]
+
+TP_BENEFITS = [
+    ("Trade supply", "Channel Pro® and Living Louvres® hardware, irrigation kits and substrate, supplied to the trade and shipped UK-wide."),
+    ("Trade pricing on repeat work", "Rates set by volume, from a 50 m² wall or a minimum annual purchase commitment agreed when you join."),
+    ("Drawings with every order", "Setting-out drawings, weight loadings and an O&amp;M template for the project file, so each wall is installed properly."),
+    ("A technical contact", "Remote technical support on the phone while the system goes up, not a ticket queue."),
+    ("Plants and planting advice", "Engineered substrate, and plant sourcing to your schedule, with planting chosen for the wall’s aspect and light."),
+    ("Showroom and display partnerships", "Nurseries, garden centres and wholesalers can show our systems to their customers, as our <a href=\"" + PARTNERS_URL + "\">partners</a> do."),
+]
+TP_WHO = ["Landscapers", "Garden designers", "Contractors", "Nurseries &amp; garden centres", "Plant wholesalers", "Architects &amp; specifiers"]
+TP_STEPS = [
+    ("Apply", "Tell us about your business, where you work and how you would like to work with Life on Walls."),
+    ("Talk it through", "We call you to understand your projects and customers, and send the specification pack for both systems."),
+    ("Start working together", "Trade terms are agreed when you join, and our team supports your first project from specification to planting."),
+]
+
+def tp_input(label, name, kind="text", required=False, auto=""):
+    req = " required" if required else ""
+    star = " *" if required else ""
+    ac = f' autocomplete="{auto}"' if auto else ""
+    return f'<label for="tp-{name}">{label}{star}<input id="tp-{name}" type="{kind}" name="{name}"{req}{ac} /></label>'
+
+def tp_select(label, name, options, required=True):
+    opts = '<option value="">Choose one</option>' + "".join(f"<option>{o}</option>" for o in options)
+    return f'<label for="tp-{name}">{label}{" *" if required else ""}<select id="tp-{name}" name="{name}"{" required" if required else ""}>{opts}</select></label>'
+
+tp_form = (
+    '<form class="tp-form" data-tradeform data-fade>'
+    '<h3 style="font-family:var(--d);font-size:clamp(24px,2.2vw,32px);font-weight:400;margin:0">Apply to become a trade partner</h3>'
+    '<div class="tp-row">' + tp_input("Full name", "name", required=True, auto="name") + tp_input("Company", "company", required=True, auto="organization") + '</div>'
+    '<div class="tp-row">' + tp_input("Email", "email", "email", required=True, auto="email") + tp_input("Phone", "phone", "tel", auto="tel") + '</div>'
+    '<div class="tp-row">'
+    + tp_select("Business type", "business", ["Landscaper", "Garden designer", "Contractor", "Nursery or garden centre", "Plant wholesaler", "Architect or specifier", "Other"])
+    + tp_input("Town or region", "location", auto="address-level2") + '</div>'
+    + tp_select("I am interested in", "interest", ["Supplying living walls to my clients", "Showing Life on Walls systems at my site", "Referring living wall projects", "Something else"])
+    + '<label for="tp-message">Tell us about your business<textarea id="tp-message" name="message" rows="5"></textarea></label>'
+    '<button class="tp-submit" type="submit">Send application</button>'
+    '<p class="tp-note" data-note>We reply within 24 to 48 working hours. We use your details only to reply to your application, as set out in our '
+    '<a href="' + SITE + '/privacy-policy/">privacy policy</a>.</p>'
+    '</form>'
+    '<div class="tp-done" data-tradedone hidden><h3>Thank you for applying</h3>'
+    '<p style="color:#DDDED7;margin:0">One of our team will get back to you within 24 to 48 working hours.</p></div>'
+)
+
+tp_body = TRADE_CSS + hero(
+    tp_crumbs,
+    "Trade partners · UK",
+    "Become a trade partner",
+    "Offer bespoke living walls to your customers, with Life on Walls behind you.",
+    "Life on Walls works with landscapers, garden designers, contractors, nurseries and plant wholesalers who want to bring living walls "
+    "to more people. Apply below and we will be in touch within 24 to 48 working hours.",
+    FS["stand"],
+    [btn("#apply", "Apply now"), btn(PARTNERS_URL, "Meet our partners", ghost=True)],
+) + f"""
+<section id="benefits" data-screen-label="What you get" style="background:#EDF1E3;border-top:1px solid var(--line)">
+<div style="{WRAP}">
+<div style="margin-bottom:clamp(30px,4vw,56px)">{eyebrow("01 — What you get")}<h2 data-split style="{H2};margin-top:clamp(20px,2.5vw,34px)">Everything you need to sell and install living walls.</h2></div>
+<div class="tp-benefits">""" + "".join(
+    f'<div class="tp-benefit" data-fade><h3>{t}</h3><p style="{BODY}">{d}</p></div>' for t, d in TP_BENEFITS
+) + f"""</div>
+</div>
+</section>
+""" + two_col(
+    "02", "Who it is for", "For businesses that build, grow and sell greener spaces.",
+    ["Our trade partners range from single-team landscapers to established nurseries and wholesalers. "
+     "If your customers ask for planting on walls, fences, terraces or interiors, a trade partnership lets you say yes."],
+    aside='<ul class="tp-who" data-fade>' + "".join(f"<li>{w}</li>" for w in TP_WHO) + "</ul>",
+) + f"""
+<section id="how-it-works" data-screen-label="How it works" style="border-top:1px solid var(--line)">
+<div style="{WRAP}">
+<div style="margin-bottom:clamp(30px,4vw,56px)">{eyebrow("03 — How it works")}<h2 data-split style="{H2};margin-top:clamp(20px,2.5vw,34px)">Three steps to working together.</h2></div>
+<ol class="tp-steps" data-fade>""" + "".join(
+    f'<li><h3>{t}</h3><p style="{BODY}">{d}</p></li>' for t, d in TP_STEPS
+) + f"""</ol>
+</div>
+</section>
+<section id="apply" data-screen-label="Apply" style="background:#FFFFFF;border-top:1px solid var(--line)">
+<div style="{WRAP};display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(30px,5vw,90px);align-items:start">
+<div style="display:grid;gap:22px">{eyebrow("04 — Apply")}<h2 data-split style="{H2}">Register your interest as a trade partner.</h2>
+<p style="{BODY}">Fill in the form and a member of the team will call you to talk through supply, pricing and support. Prefer to talk now?</p>
+<div class="tp-contact" data-fade><a href="tel:+441202045490">+44 1202 045490</a><a href="mailto:info@lifeonwalls.co.uk">info@lifeonwalls.co.uk</a></div>
+<figure data-fade style="margin:0;aspect-ratio:3/4;max-width:420px;overflow:hidden">{img(FS["wall"][0], FS["wall"][1], FS["wall"][2], FS["wall"][3])}</figure>
+</div>
+<div>{tp_form}</div>
+</div>
+</section>
+""" + faq_section("05", TRADE_FAQS) + related("trade") + TRADE_JS
+
+tp_graph = [
+    {"@type": "WebPage", "@id": TRADE_URL + "#webpage", "url": TRADE_URL, "name": "Become a Trade Partner | Life on Walls",
+     "isPartOf": {"@id": SITE + "/#website"}, "about": LOW_ORG, "breadcrumb": {"@id": TRADE_URL + "#breadcrumb"},
+     "primaryImageOfPage": {"@type": "ImageObject", "url": FS["stand"][0], "caption": FS["stand"][1]},
+     "potentialAction": {"@type": "CommunicateAction", "name": "Apply to become a trade partner", "target": TRADE_URL + "#apply"}},
+    dict(crumbs_schema([("Home", SITE + "/"), ("Partners", PARTNERS_URL), ("Become a trade partner", TRADE_URL)]),
+         **{"@id": TRADE_URL + "#breadcrumb"}),
+    faq_schema(TRADE_URL, TRADE_FAQS),
+]
+
 # ---------------------------------------------------------------- write
 for name, body, graph in [("partners", hub_body, hub_graph), ("evergreen-exterior-services", ev_body, ev_graph),
-                          ("ilo-bloom", ilo_body, ilo_graph)]:
+                          ("ilo-bloom", ilo_body, ilo_graph), ("become-a-trade-partner", tp_body, tp_graph)]:
     html = page(body, graph)
     assert html.count("<h1") == 1
     (DIST / f"{name}.html").write_text(html)
