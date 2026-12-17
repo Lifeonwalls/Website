@@ -79,7 +79,7 @@ def img(k, sizes, eager=False, style='width:100%;height:auto'):
     load = 'fetchpriority="high" data-no-lazy="1" class="skip-lazy"' if eager else 'loading="lazy"'
     ss = f' srcset="{srcset(k)}" sizes="{sizes}"' if subs else ''
     return (f'<img {load} decoding="async" src="{url(k)}"{ss} alt="{e(alt)}" '
-            f'width="{w}" height="{h}" style="{style}" />')
+            f'width="{w}" height="{h}"' + (f' style="{style}"' if style else '') + ' />')
 
 
 def fig(k, cap, sizes='(min-width:1000px) 560px, 100vw', crop=None):
@@ -88,6 +88,22 @@ def fig(k, cap, sizes='(min-width:1000px) 560px, 100vw', crop=None):
         inner = (f'<span style="display:block;aspect-ratio:{crop};overflow:hidden;background:#E1E8D2">'
                  + img(k, sizes, style='width:100%;height:100%;object-fit:cover') + '</span>')
     return (f'<figure data-reveal style="margin:0">{inner}'
+            f'<figcaption style="font-size:13px;color:#5A6055;margin-top:10px">{cap}</figcaption></figure>')
+
+
+COLLAGE_CSS = ('<style>.low-root .lsw-col{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:clamp(8px,1.2vw,16px)}'
+               '.low-root .lsw-col>span{position:relative;display:block;overflow:hidden;background:#E1E8D2;border-radius:2px}'
+               '.low-root .lsw-col>span:first-child{aspect-ratio:4/3}'
+               '.low-root .lsw-col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
+               '@media (max-width:760px){.low-root .lsw-col{grid-template-columns:repeat(3,minmax(0,1fr))}'
+               '.low-root .lsw-col>span:first-child{grid-column:1/-1}.low-root .lsw-col>span{aspect-ratio:3/4}}</style>')
+
+
+def collage(big, small, cap):
+    """One large landscape photo and three portraits in a row; one shared caption."""
+    cells = f'<span>{img(big, "(min-width:1240px) 590px, (min-width:761px) 48vw, 100vw", style="")}</span>'
+    cells += ''.join(f'<span>{img(k, "(min-width:1240px) 290px, (min-width:761px) 24vw, 33vw", style="")}</span>' for k in small)
+    return (COLLAGE_CSS + f'<figure data-reveal style="margin:clamp(30px,4vw,56px) 0 0"><div class="lsw-col">{cells}</div>'
             f'<figcaption style="font-size:13px;color:#5A6055;margin-top:10px">{cap}</figcaption></figure>')
 
 
@@ -260,6 +276,7 @@ s_body = f'''<article data-lswc>
         {p('Designed for the health and well-being of the students, the wire structures cover approximately 330 m² and provide a framework for climbing plants and vertical greenery.')}
         {p(f'The installation demonstrates how carefully designed support structures can introduce planting into architectural spaces without requiring a conventional {a(BASE + "/living-wall-systems/", "living wall system")}.')}
         {p('By combining durable materials with a considered approach to planting and maintenance, these structures can help create attractive green features that develop and mature over time.')}
+        {p(f'For the systems we used, the installation in detail and more photographs, read our {a(S_PROJECT, "University of Salford vertical greening case study")}.')}
       </div>
       {fig('skyline', 'Stainless steel Webnet around the planted edge of the wellbeing roof garden.', crop='3/4')}
     </div>
@@ -295,15 +312,13 @@ s_body = f'''<article data-lswc>
   <div style="{WRAP}">
     <p data-fade style="{EYEBROW}">04 — Our view</p>
     <h2 data-split style="{H2}">Creating greener, healthier buildings</h2>
-    <div style="{TWO}">
-      <div>
+    <div style="max-width:66ch">
         {p(f'For Life on Walls, the project highlights the importance of incorporating planting infrastructure into {a(BASE + "/living-wall-design/", "building design")} from the outset.')}
         {p(f'Whether through conventional living walls, planted architectural features, or specialist wire systems for climbing plants, vertical greenery offers opportunities to introduce nature into spaces where ground-level planting may be limited. Our guide to the {a(BASE + "/types-of-living-walls/", "types of living walls")} compares the options.')}
         {p(f'Careful consideration of structural requirements, planting conditions, access, and long-term {a(BASE + "/living-wall-maintenance/", "maintenance")} helps ensure these features are practical as well as visually appealing.')}
         {p('We\'re delighted to have contributed to this landmark development and to have worked alongside the wider project team in bringing its green spaces to life.')}
-      </div>
-      {fig('sunset', 'Young climbers planted along the Webnet on the roof garden, December 2026.', crop='4/3')}
     </div>
+    {collage('sunset', ('base', 'crossing', 'closeup'), 'On site at the Thrive Health and Wellbeing Centre: young climbers along the roof-garden Webnet at sunset, fixing tensile cables above the new planting on the north façade, a cable crossing at a wall fixing, and the Webnet mesh over the timber planters.')}
   </div>
 </section>
 
@@ -322,7 +337,7 @@ s_body = f'''<article data-lswc>
 S_GRAPH = [
     {'@type': 'BlogPosting', '@id': S_URL + '#article', 'mainEntityOfPage': S_URL, 'url': S_URL,
      'headline': S_TITLE, 'description': S_DESC,
-     'image': [url(k) for k in ('dusk', 'cables', 'skyline', 'sunset', 'atrium')],
+     'image': [url(k) for k in ('dusk', 'cables', 'skyline', 'sunset', 'atrium', 'base', 'crossing', 'closeup')],
      'datePublished': S_DATE + 'T10:00:00+00:00', 'dateModified': S_DATE + 'T10:00:00+00:00',
      'inLanguage': 'en-GB', 'author': ORG, 'publisher': ORG, 'articleSection': 'Project news',
      'about': [{'@type': 'Place', 'name': 'Thrive Health and Wellbeing Centre, University of Salford',
